@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR-MAN MOTORS | Запчасти для автомобилей</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0A2463',
+                        secondary: '#3E92CC',
+                        accent: '#D83E3E',
+                        light: '#F8F9FA',
+                        dark: '#212529',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .text-shadow { text-shadow: 0 2px 4px rgba(0,0,0,0.15); }
+            .card-shadow { box-shadow: 0 4px 20px rgba(10, 36, 99, 0.1); }
+            .folder-shadow { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        }
+    </style>
+</head>
+<body class="font-sans bg-light text-dark overflow-x-hidden">
+
+    <!-- Навигация / Верхняя часть -->
+    <nav class="bg-primary text-white py-4 px-6 md:px-12 fixed w-full top-0 z-50 shadow-md transition-all duration-300">
+        <div class="container mx-auto flex justify-between items-center">
+            
+            <!-- Логотип -->
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg">
+                    <span class="text-primary font-bold text-lg">AR-MAN</span>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold leading-tight">AR-MAN MOTORS</h1>
+                    <p class="text-xs text-blue-200">arman-motors.com</p>
+                </div>
+            </div>
+
+            <!-- Меню -->
+            <div class="hidden md:flex gap-8">
+                <a href="#home" class="hover:text-secondary transition-colors font-medium">Главная</a>
+                <a href="#brands" class="hover:text-secondary transition-colors font-medium">Каталог</a>
+                <a href="#about" class="hover:text-secondary transition-colors font-medium">О нас</a>
+                <a href="#contact" class="hover:text-secondary transition-colors font-medium">Контакты</a>
+            </div>
+
+            <button class="md:hidden text-white text-2xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Главная страница -->
+    <section id="home" class="pt-32 pb-20 bg-gradient-to-br from-primary via-primary/90 to-secondary/80 text-white">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2">
+                    <h2 class="text-[clamp(2.8rem,6vw,4.5rem)] font-bold leading-none text-shadow mb-5">
+                        AR-MAN MOTORS
+                    </h2>
+                    <p class="text-xl md:text-2xl mb-4 text-blue-100">Качество — гарантия надежности</p>
+                    <p class="mb-8 text-white/90 text-lg">Оригинальные и качественные запчасти</p>
+                    <p class="mb-4 text-white/80">📞 WhatsApp: <strong>+7 (771) 358-88-80</strong></p>
+                    <a href="#brands" class="bg-white text-primary font-semibold px-10 py-4 rounded-lg hover:bg-gray-100 transition-all transform hover:scale-105 shadow-lg">
+                        Открыть каталог
+                    </a>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="w-60 h-60 bg-white rounded-full flex items-center justify-center shadow-2xl border-8 border-white/30">
+                        <span class="text-primary font-bold text-4xl">AR-MAN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Страница: Список брендов -->
+    <section id="brands" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-3">Выберите марку автомобиля</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Запчасти в наличии и под заказ</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Hyundai / Kia -->
+                <div class="bg-white rounded-2xl p-7 folder-shadow hover:shadow-lg transition-all duration-300 group cursor-pointer" onclick="openCategory('hyundai-kia')">
+                    <div class="w-14 h-14 bg-primary/10 text-primary rounded-xl flex items-center justify-center text-2xl mb-5 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fa fa-car"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-dark">Hyundai / Kia</h3>
+                </div>
+
+                <!-- Toyota / Lexus -->
+                <div class="bg-white rounded-2xl p-7 folder-shadow hover:shadow-lg transition-all duration-300 group cursor-pointer" onclick="openCategory('toyota-lexus')">
+                    <div class="w-14 h-14 bg-primary/10 text-primary rounded-xl flex items-center justify-center text-2xl mb-5 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fa fa-car"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-dark">Toyota / Lexus</h3>
+                </div>
+
+                <!-- Chevrolet -->
+                <div class="bg-white rounded-2xl p-7 folder-shadow hover:shadow-lg transition-all duration-300 group cursor-pointer" onclick="openCategory('chevrolet')">
+                    <div class="w-14 h-14 bg-primary/10 text-primary rounded-xl flex items-center justify-center text-2xl mb-5 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fa fa-car"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-dark">Chevrolet</h3>
+                </div>
+
+                <!-- Changan -->
+                <div class="bg-white rounded-2xl p-7 folder-shadow hover:shadow-lg transition-all duration-300 group cursor-pointer" onclick="openCategory('changan')">
+                    <div class="w-14 h-14 bg-primary/10 text-primary rounded-xl flex items-center justify-center text-2xl mb-5 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fa fa-car"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-dark">Changan</h3>
+                </div>
+
+                <!-- Geely -->
+                <div class="bg-white rounded-2xl p-7 folder-shadow hover:shadow-lg transition-all duration-300 group cursor-pointer" onclick="openCategory('geely')">
+                    <div class="w-14 h-14 bg-primary/10 text-primary rounded-xl flex items-center justify-center text-2xl mb-5 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fa fa-car"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-dark">Geely</h3>
+                </div>
+
+                <!-- BYD -->
+                <div class="bg-white rounded-2xl p-7 folder-shadow hover:shadow-lg transition-all duration-300 group cursor-pointer" onclick="openCategory('byd')">
+                    <div class="w-14 h-14 bg-primary/10 text-primary rounded-xl flex items-center justify-center text-2xl mb-5 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fa fa-car"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-dark">BYD</h3>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Страница: Категории (Ходовые, Двигатель, Кузов) -->
+    <section id="category-page" class="py-20 bg-white hidden">
+        <div class="container mx-auto px-6 md:px-12">
+            <button onclick="goBackToBrands()" class="mb-8 text-primary flex items-center gap-2 hover:underline">
+                <i class="fa fa-arrow-left"></i> Назад к маркам
+            </button>
+
+            <div class="text-center mb-16">
+                <h2 id="current-brand" class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-3"></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Ходовые части -->
+                <div class="bg-gray-50 rounded-2xl p-8 folder-shadow hover:shadow-lg transition-all cursor-pointer" onclick="openGoods('hodovye')">
+                    <i class="fa fa-cog text-4xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Ходовые части</h3>
+                    <p class="text-gray-600 text-sm">Амортизаторы, пружины, рычаги, сайлентблоки, ступицы</p>
+                </div>
+
+                <!-- Запчасти двигателя -->
+                <div class="bg-gray-50 rounded-2xl p-8 folder-shadow hover:shadow-lg transition-all cursor-pointer" onclick="openGoods('dvigatel')">
+                    <i class="fa fa-engine text-4xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Запчасти двигателя</h3>
+                    <p class="text-gray-600 text-sm">Поршни, кольца, прокладки, ремни, цепи, фильтры</p>
+                </div>
+
+                <!-- Кузовные детали -->
+                <div class="bg-gray-50 rounded-2xl p-8 folder-shadow hover:shadow-lg transition-all cursor-pointer" onclick="openGoods('kuzov')">
+                    <i class="fa fa-car-side text-4xl text-primary mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Кузовные детали</h3>
+                    <p class="text-gray-600 text-sm">Бамперы, капоты, крылья, фары, стекла, зеркала</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Страница: Список товаров -->
+    <section id="goods-page" class="py-20 bg-gray-50 hidden">
+        <div class="container mx-auto px-6 md:px-12">
+            <button onclick="goBackToCategories()" class="mb-8 text-primary flex items-center gap-2 hover:underline">
+                <i class="fa fa-arrow-left"></i> Назад к категориям
+            </button>
+
+            <div class="text-center mb-16">
+                <h2 id="current-category" class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-3"></h2>
+                <p class="text-gray-600">📞 Заказ по телефону: <strong>+7 (771) 358-88-80</strong></p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="goods-container">
+
+                <!-- --- ОСЫ ЖЕРДЕН ӨЗ ТАУАРЛАРЫҢДЫ ҚОСАСЫҢ --- -->
+                <!-- МЫСАЛ 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden card-shadow">
+                    <div class="h-48 bg-gray-200 flex items-center justify-center text-gray-500 text-xl">
+                        [Фото будет]
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg mb-1">Название запчасти</h4>
+                        <p class="text-sm text-gray-600 mb-1">Номер запчасти: <strong>00000-00000</strong></p>
+                        <p class="text-red-600 font-bold text-lg">Цена: 00 000 тг</p>
+                    </div>
+                </div>
+
+                <!-- МЫСАЛ 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden card-shadow">
+                    <div class="h-48 bg-gray-200 flex items-center justify-center text-gray-500 text-xl">
+                        [Фото будет]
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg mb-1">Название запчасти</h4>
+                        <p class="text-sm text-gray-600 mb-1">Номер запчасти: <strong>00000-00000</strong></p>
+                        <p class="text-red-600 font-bold text-lg">Цена: 00 000 тг</p>
+                    </div>
+                </div>
+
+                <!-- МЫСАЛ 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden card-shadow">
+                    <div class="h-48 bg-gray-200 flex items-center justify-center text-gray-500 text-xl">
+                        [Фото будет]
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg mb-1">Название запчасти</h4>
+                        <p class="text-sm text-gray-600 mb-1">Номер запчасти: <strong>00000-00000</strong></p>
+                        <p class="text-red-600 font-bold text-lg">Цена: 00 000 тг</p>
+                    </div>
+                </div>
+                <!-- --- МЫСАЛДАРДЫҢ СОҢЫ --- -->
+
+            </div>
+        </div>
+    </section>
+
+    <!-- О нас -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6 md:px-12 max-w-3xl text-center">
+            <h2 class="text-[clamp(1.8rem,3vw,2.8rem)] font-bold text-primary mb-6">О компании AR-MAN MOTORS</h2>
+            <p class="text-gray-700 text-lg leading-relaxed">
+                Мы предлагаем широкий ассортимент качественных автозапчастей для автомобилей марок Hyundai, Kia
